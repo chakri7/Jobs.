@@ -24,12 +24,11 @@ jobs:
         run: |
           python - <<'PY'
           import csv, json, os
-          from google.oauth2.service_account import Credentials
-          from googleapiclient.discovery import build
-          creds = Credentials.from_service_account_info(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']), scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
-          svc = build('sheets', 'v4', credentials=creds)
+          import gspread
+          gc = gspread.service_account_from_dict(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']))
+          sh = gc.open_by_key(os.environ['GOOGLE_SHEET_ID'])
           for tab, out in [('Jobs','jobs.csv'), ('Latest digest','latest-digest.csv')]:
-              vals = svc.spreadsheets().values().get(spreadsheetId=os.environ['GOOGLE_SHEET_ID'], range=tab).execute().get('values', [])
+              vals = sh.worksheet(tab).get_all_values()
               with open(out, 'w', newline='', encoding='utf-8') as f:
                   csv.writer(f).writerows(vals)
               print(tab, len(vals), 'rows')
