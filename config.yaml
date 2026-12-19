@@ -2,7 +2,7 @@ source: alexandria
 timezone: Asia/Kolkata
 max_jobs_per_run: 15
 days_ago: 7
-only_new_since_last_run: true
+only_new_since_last_run: false
 first_run_lookback_days: 7
 experience:
   max_years: 6
@@ -26,12 +26,12 @@ queries:
     job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer", "full stack engineer"]
     keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
     geo_locations: [{country: Germany}, {country: Netherlands}, {country: Denmark}, {country: United Kingdom}, {country: Ireland}]
-   - name: europe-west-south-senior-backend
+  - name: europe-west-south-senior-backend
     limit: 5
     job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer", "full stack engineer"]
     keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
     geo_locations: [{country: France}, {country: Spain}, {country: Portugal}, {country: Italy}, {country: Belgium}, {country: Luxembourg}, {country: Switzerland}, {country: Austria}]
-   - name: europe-north-east-australia-senior-backend
+  - name: europe-north-east-australia-senior-backend
     limit: 4
     job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer", "full stack engineer"]
     keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
