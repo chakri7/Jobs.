@@ -10,8 +10,8 @@ experience:
   reject_levels: ["Executive"]
 locations:
   country: Germany
-  countries: ["Germany", "Netherlands", "Denmark", "United Kingdom", "Australia"]
-  preferred_cities: ["Berlin", "Munich", "Hamburg", "Amsterdam", "London", "Copenhagen", "Perth"]
+  countries: ["Germany", "Netherlands", "Denmark", "United Kingdom", "Ireland", "France", "Spain", "Portugal", "Italy", "Sweden", "Norway", "Finland", "Switzerland", "Austria", "Belgium", "Luxembourg", "Poland", "Czech Republic", "Estonia", "Lithuania", "Latvia", "Hungary", "Romania", "Croatia", "Slovenia", "Slovakia", "Greece", "Malta", "Cyprus", "Iceland", "Australia"]
+  preferred_cities: ["Berlin", "Munich", "Hamburg", "Amsterdam", "Copenhagen", "London", "Dublin", "Paris", "Barcelona", "Madrid", "Lisbon", "Milan", "Stockholm", "Oslo", "Helsinki", "Zurich", "Vienna", "Brussels", "Luxembourg", "Warsaw", "Prague", "Tallinn", "Vilnius", "Riga", "Budapest", "Bucharest", "Zagreb", "Ljubljana", "Bratislava", "Athens", "Perth"]
   allow_remote_worldwide: true
 exclude_title_terms: ["principal", "manager", "intern", "director", "head", "frontend", "front end", "mobile", "ios", "android"]
 exclude_companies: []
@@ -21,21 +21,21 @@ shared_filters:
   hide_recruiting_agencies: "true"
   sort_by: relevance
 queries:
-  - name: germany-senior-backend-search-ai
+  - name: europe-core-senior-backend
     limit: 6
-    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer"]
+    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer", "full stack engineer"]
     keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
-    geo_locations: [{country: Germany}]
-  - name: netherlands-denmark-senior-backend
+    geo_locations: [{country: Germany}, {country: Netherlands}, {country: Denmark}, {country: United Kingdom}, {country: Ireland}]
+   - name: europe-west-south-senior-backend
     limit: 5
-    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer"]
-    keywords: ["java", "spring boot", "aws", "opensearch", "kafka", "typescript", "python"]
-    geo_locations: [{country: Netherlands}, {country: Denmark}]
-  - name: uk-australia-senior-backend
+    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer", "full stack engineer"]
+    keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
+    geo_locations: [{country: France}, {country: Spain}, {country: Portugal}, {country: Italy}, {country: Belgium}, {country: Luxembourg}, {country: Switzerland}, {country: Austria}]
+   - name: europe-north-east-australia-senior-backend
     limit: 4
-    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer"]
-    keywords: ["java", "spring boot", "aws", "opensearch", "kafka", "typescript", "python"]
-    geo_locations: [{country: United Kingdom}, {country: Australia}]
+    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer", "full stack engineer"]
+    keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
+    geo_locations: [{country: Sweden}, {country: Norway}, {country: Finland}, {country: Poland}, {country: Czech Republic}, {country: Estonia}, {country: Lithuania}, {country: Latvia}, {country: Hungary}, {country: Romania}, {country: Croatia}, {country: Slovenia}, {country: Slovakia}, {country: Greece}, {country: Malta}, {country: Cyprus}, {country: Iceland}, {country: Australia}]
 scoring:
   skills:
     java: 10
