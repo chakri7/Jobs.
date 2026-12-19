@@ -10,6 +10,7 @@ experience:
   reject_levels: ["Executive"]
 locations:
   country: Germany
+  countries: ["Germany", "Netherlands", "Denmark", "United Kingdom", "Australia"]
   preferred_cities: ["Berlin", "Munich", "Hamburg", "Amsterdam", "London", "Copenhagen", "Perth"]
   allow_remote_worldwide: true
 exclude_title_terms: ["principal", "manager", "intern", "director", "head", "frontend", "front end", "mobile", "ios", "android"]
