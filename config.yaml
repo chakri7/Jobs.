@@ -1,98 +1,61 @@
-# Job search bot settings. Edit and push; the next scheduled run picks them up.
-
-# alexandria = Hirebase through Firecrawl (FIRECRAWL_API_KEY), hirebase = Hirebase API directly (HIREBASE_API_KEY)
 source: alexandria
-
-# Your timezone (IANA name, e.g. Asia/Kolkata, Europe/Berlin, America/New_York). Used for dates in the sheet.
 timezone: Asia/Kolkata
-
-# Budget. Each job returned costs 2 Firecrawl credits. Free tier = 1,000 credits/month,
-# so 15 jobs/run x 31 days x 2 = 930 credits. The per-query limits below must add up to this or less.
 max_jobs_per_run: 15
-
-# Only listings posted in the last N days.
 days_ago: 7
-
-# After the first run, ask only for jobs posted since the previous run's day (still never older than days_ago),
-# so the same top results aren't paid for again every day. The direct Hirebase source uses its exact
-# "first indexed since" filter instead.
 only_new_since_last_run: true
 first_run_lookback_days: 7
-
 experience:
-  max_years: 2            # min required YOE <= this -> "Match"
-  stretch_below_years: 3  # min required YOE below this -> "Stretch"; at or above -> dropped
-  reject_levels: ["Senior", "Principal / Staff / Lead", "Executive"]
-
+  max_years: 6
+  stretch_below_years: 8
+  reject_levels: ["Executive"]
 locations:
-  country: India
-  preferred_cities: ["Bengaluru", "Bangalore", "Pune", "Hyderabad"]
+  country: Germany
+  preferred_cities: ["Berlin", "Munich", "Hamburg", "Amsterdam", "London", "Copenhagen", "Perth"]
   allow_remote_worldwide: true
-
-exclude_title_terms: ["senior", "sr", "lead", "staff", "principal", "manager", "architect", "intern", "director", "head"]
+exclude_title_terms: ["principal", "manager", "intern", "director", "head", "frontend", "front end", "mobile", "ios", "android"]
 exclude_companies: []
-
-# Filters sent with every query (Hirebase field names). Alexandria's hirebase/jobs/search accepts only:
-# job_titles, keywords, company_keywords, company_name, company_domain, company_slug, location_types,
-# geo_locations, geofilter_params, experience, experience_levels, yoe, job_types, job_category, company_sizes,
-# funding_types, industry, sub_industry, salary, currency, days_ago, date_posted_from, date_posted_to,
-# technology_slugs, visa, hide_recruiting_agencies, sort_by, page, limit.
 shared_filters:
-  experience: ["Entry", "Junior", "Mid"]
-  yoe: {min: 0, max: 3}
+  yoe: {min: 3, max: 8}
   job_types: ["Full Time"]
   hide_recruiting_agencies: "true"
   sort_by: relevance
-
 queries:
-  - name: india-java-fullstack
-    limit: 7
-    job_titles: ["java developer", "java engineer", "full stack developer", "full stack engineer",
-                 "backend developer", "backend engineer", "software engineer", "software development engineer"]
-    keywords: ["java", "spring boot", "spring"]
-    geo_locations: [{country: India}]
-  - name: india-python-genai
+  - name: germany-senior-backend-search-ai
+    limit: 6
+    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer"]
+    keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
+    geo_locations: [{country: Germany}]
+  - name: netherlands-denmark-senior-backend
+    limit: 5
+    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer"]
+    keywords: ["java", "spring boot", "aws", "opensearch", "kafka", "typescript", "python"]
+    geo_locations: [{country: Netherlands}, {country: Denmark}]
+  - name: uk-australia-senior-backend
     limit: 4
-    job_titles: ["python developer", "backend engineer", "software engineer", "ai engineer", "genai engineer",
-                 "llm engineer"]
-    keywords: ["python", "fastapi", "rag", "llm"]
-    geo_locations: [{country: India}]
-  - name: remote
-    limit: 4
-    job_titles: ["java developer", "backend engineer", "full stack engineer", "software engineer", "python developer"]
-    keywords: ["java", "spring boot", "react", "python", "fastapi"]
-    location_types: ["Remote"]
-
+    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer"]
+    keywords: ["java", "spring boot", "aws", "opensearch", "kafka", "typescript", "python"]
+    geo_locations: [{country: United Kingdom}, {country: Australia}]
 scoring:
-  # Weight per resume skill found in the job's skills, technologies or description.
   skills:
-    java: 8
+    java: 10
     spring boot: 10
-    spring: 5
-    spring security: 3
-    hibernate: 3
-    jpa: 3
-    react: 7
-    rest: 4
-    microservices: 5
-    sql: 4
-    mysql: 3
-    postgresql: 3
-    mongodb: 2
-    javascript: 3
-    typescript: 2
-    python: 5
-    fastapi: 6
-    aws: 4
-    docker: 3
-    kafka: 3
-    junit: 2
-    mockito: 2
-    rag: 5
-    llm: 4
-    openai: 3
-    pgvector: 3
-    git: 1
-    maven: 2
-  skill_points_for_full_marks: 30
-  strong_title_terms: ["java", "full stack", "fullstack", "spring", "backend", "back end", "sde", "python", "ai engineer", "genai"]
+    typescript: 8
+    python: 7
+    aws: 9
+    opensearch: 10
+    elasticsearch: 9
+    search: 8
+    ranking: 8
+    machine learning: 7
+    rag: 7
+    llm: 6
+    kafka: 6
+    microservices: 7
+    distributed systems: 8
+    react: 5
+    postgresql: 4
+    dynamodb: 6
+    kubernetes: 5
+    docker: 4
+  skill_points_for_full_marks: 35
+  strong_title_terms: ["senior backend", "senior software", "java", "search", "platform", "ai engineer", "backend"]
