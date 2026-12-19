@@ -16,6 +16,7 @@ class ExperienceConfig(BaseModel):
 
 class LocationConfig(BaseModel):
     country: str = "India"
+    countries: list[str] = Field(default_factory=list)
     preferred_cities: list[str] = Field(default_factory=list)
     allow_remote_worldwide: bool = True
 
