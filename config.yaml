@@ -2,7 +2,7 @@ source: alexandria
 timezone: Asia/Kolkata
 max_jobs_per_run: 15
 days_ago: 7
-only_new_since_last_run: true
+only_new_since_last_run: false
 first_run_lookback_days: 7
 experience:
   max_years: 6
