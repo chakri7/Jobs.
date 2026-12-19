@@ -28,7 +28,7 @@ jobs:
           gc = gspread.service_account_from_dict(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']))
           sh = gc.open_by_key(os.environ['GOOGLE_SHEET_ID'])
           for tab, out in [('Jobs','jobs.csv'), ('Latest digest','latest-digest.csv')]:
-              vals = sh.worksheet(tab).get_all_values()
+              vals = sh.worksheet(tab).get_all_values(value_render_option='FORMULA')
               with open(out, 'w', newline='', encoding='utf-8') as f:
                   csv.writer(f).writerows(vals)
               print(tab, len(vals), 'rows')
