@@ -105,16 +105,17 @@ def check_experience(job: Job, cfg: Config) -> tuple[str | None, str]:
 def check_location(job: Job, cfg: Config) -> tuple[str | None, str]:
     """Returns (location key or None to reject, note)."""
     loc_cfg = cfg.locations
-    country = loc_cfg.country.lower()
+    countries = [c.lower() for c in (loc_cfg.countries or [loc_cfg.country])]
+    country = countries[0]
     preferred = [c.lower() for c in loc_cfg.preferred_cities]
     raw = (job.location_raw or "").lower()
 
-    in_country = any((loc.country or "").lower() == country for loc in job.locations) or country in raw
+    in_country = any((loc.country or "").lower() in countries for loc in job.locations) or any(c in raw for c in countries)
     preferred_hit = next(
         (
             loc.city
             for loc in job.locations
-            if (loc.country or "").lower() == country and (loc.city or "").lower() in preferred
+            if (loc.country or "").lower() in countries and (loc.city or "").lower() in preferred
         ),
         None,
     ) or next((c.title() for c in preferred if c in raw), None)
@@ -135,7 +136,7 @@ def check_location(job: Job, cfg: Config) -> tuple[str | None, str]:
         return "remote_worldwide", "Remote (worldwide)"
 
     if not in_country:
-        return None, f"not in {loc_cfg.country} and not remote"
+        return None, "not in target countries and not remote"
     mode = job.location_type or "On-site"
     if preferred_hit:
         return "preferred_city", f"{preferred_hit} ({mode})"
