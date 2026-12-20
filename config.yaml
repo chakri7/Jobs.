@@ -1,3 +1,19 @@
+# Two-lane strategy (daily limit stays 15 = max_jobs_per_run):
+#   Lane 1 core-proven-sponsors  ~70% -> limit 11
+#   Lane 2 genuine-startups      ~30% -> limit 4
+# Core companies to prioritise (see TARGET_COMPANIES.md): Citi, Wise, Stripe,
+# Aiven, BEC, Atlassian, GetYourGuide, Cohere, Blue Light, Billennium, knowmad,
+# ebm-papst, ai-coustics. Config cannot express a multi-company allowlist:
+# Alexandria accepts only a single company_name per query and there is no
+# exclude_keywords / description-exclusion field (unknown query fields are sent
+# to the API and can break the run), so do NOT invent such keys here.
+# Trap phrases that must be gated manually before applying (description-level,
+# not expressible in config): "no sponsorship", "visa sponsorship not
+# available", "valid work permit required", "fluent German", "German C1",
+# "French fluent", "SC clearance", "security clearance",
+# "Australian citizenship", contract / remote-LATAM roles, Scala roles.
+# What config CAN gate is done below: Full Time only, focus countries only,
+# no worldwide-remote, and title terms for Scala/contract/clearance/language.
 source: alexandria
 timezone: Asia/Kolkata
 max_jobs_per_run: 15
@@ -10,10 +26,13 @@ experience:
   reject_levels: ["Executive"]
 locations:
   country: Germany
-  countries: ["Germany", "Netherlands", "Denmark", "United Kingdom", "Ireland", "France", "Spain", "Portugal", "Italy", "Sweden", "Norway", "Finland", "Switzerland", "Austria", "Belgium", "Luxembourg", "Poland", "Czech Republic", "Estonia", "Lithuania", "Latvia", "Hungary", "Romania", "Croatia", "Slovenia", "Slovakia", "Greece", "Malta", "Cyprus", "Iceland", "Australia"]
-  preferred_cities: ["Berlin", "Munich", "Hamburg", "Amsterdam", "Copenhagen", "London", "Dublin", "Paris", "Barcelona", "Madrid", "Lisbon", "Milan", "Stockholm", "Oslo", "Helsinki", "Zurich", "Vienna", "Brussels", "Luxembourg", "Warsaw", "Prague", "Tallinn", "Vilnius", "Riga", "Budapest", "Bucharest", "Zagreb", "Ljubljana", "Bratislava", "Athens", "Perth"]
-  allow_remote_worldwide: true
-exclude_title_terms: ["principal", "manager", "intern", "director", "head", "frontend", "front end", "mobile", "ios", "android"]
+  countries: ["United Kingdom", "Ireland", "Germany", "Netherlands", "Denmark", "Finland", "Sweden", "Spain", "Portugal", "Estonia", "Poland", "Australia"]
+  preferred_cities: ["London", "Dublin", "Berlin", "Munich", "Hamburg", "Amsterdam", "Copenhagen", "Helsinki", "Stockholm", "Madrid", "Barcelona", "Lisbon", "Tallinn", "Warsaw", "Sydney", "Melbourne", "Brisbane", "Perth"]
+  # false: remote roles must still be in a focus country (gates remote-LATAM /
+  # work-from-anywhere traps that cannot sponsor or relocate).
+  allow_remote_worldwide: false
+# Title-only gate (filters.title_excluded); description traps are manual, above.
+exclude_title_terms: ["principal", "manager", "intern", "director", "head", "frontend", "front end", "mobile", "ios", "android", "scala", "contract", "contractor", "latam", "sc clearance", "security clearance", "fluent german", "german c1", "french fluent", "australian citizenship", "no sponsorship"]
 exclude_companies: []
 shared_filters:
   yoe: {min: 3, max: 8}
@@ -21,21 +40,23 @@ shared_filters:
   hide_recruiting_agencies: "true"
   sort_by: relevance
 queries:
-  - name: europe-core-senior-backend
-    limit: 6
-    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer", "full stack engineer"]
-    keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
-    geo_locations: [{country: Germany}, {country: Netherlands}, {country: Denmark}, {country: United Kingdom}, {country: Ireland}]
-  - name: europe-west-south-senior-backend
-    limit: 5
-    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer", "full stack engineer"]
-    keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
-    geo_locations: [{country: France}, {country: Spain}, {country: Portugal}, {country: Italy}, {country: Belgium}, {country: Luxembourg}, {country: Switzerland}, {country: Austria}]
-  - name: europe-north-east-australia-senior-backend
+  # Lane 1 (~70%, 11/15): proven sponsors / established employers in focus
+  # countries. Sponsorship + relocation keywords bias towards employers that
+  # state them; verify against TARGET_COMPANIES.md before applying.
+  - name: core-proven-sponsors
+    limit: 11
+    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "ranking engineer", "senior platform engineer", "ai platform engineer", "ai engineer"]
+    keywords: ["java", "typescript", "python", "aws", "kafka", "opensearch", "elasticsearch", "search", "ranking", "ai platform", "visa sponsorship", "relocation"]
+    geo_locations: [{country: United Kingdom}, {country: Ireland}, {country: Germany}, {country: Netherlands}, {country: Denmark}, {country: Finland}, {country: Sweden}, {country: Spain}, {country: Portugal}, {country: Estonia}, {country: Poland}, {country: Australia}]
+  # Lane 2 (~30%, 4/15): genuine startups only. Same focus countries and stack;
+  # a startup counts only if it passes the gate checklist in
+  # TARGET_COMPANIES.md (English, salary vs visa threshold, relocation /
+  # sponsorship history, founder or referral route).
+  - name: genuine-startups
     limit: 4
-    job_titles: ["senior backend engineer", "senior software engineer", "senior java engineer", "search engineer", "senior platform engineer", "ai engineer", "full stack engineer"]
-    keywords: ["java", "spring boot", "aws", "opensearch", "elasticsearch", "kafka", "typescript", "python"]
-    geo_locations: [{country: Sweden}, {country: Norway}, {country: Finland}, {country: Poland}, {country: Czech Republic}, {country: Estonia}, {country: Lithuania}, {country: Latvia}, {country: Hungary}, {country: Romania}, {country: Croatia}, {country: Slovenia}, {country: Slovakia}, {country: Greece}, {country: Malta}, {country: Cyprus}, {country: Iceland}, {country: Australia}]
+    job_titles: ["senior backend engineer", "senior software engineer", "search engineer", "ranking engineer", "ai platform engineer", "ai engineer", "founding engineer"]
+    keywords: ["startup", "java", "typescript", "python", "aws", "kafka", "opensearch", "search", "ranking", "ai platform", "visa sponsorship", "relocation"]
+    geo_locations: [{country: United Kingdom}, {country: Ireland}, {country: Germany}, {country: Netherlands}, {country: Denmark}, {country: Finland}, {country: Sweden}, {country: Spain}, {country: Portugal}, {country: Estonia}, {country: Poland}, {country: Australia}]
 scoring:
   skills:
     java: 10
@@ -58,5 +79,7 @@ scoring:
     dynamodb: 6
     kubernetes: 5
     docker: 4
+    visa sponsorship: 10
+    relocation: 6
   skill_points_for_full_marks: 35
-  strong_title_terms: ["senior backend", "senior software", "java", "search", "platform", "ai engineer", "backend"]
+  strong_title_terms: ["senior backend", "senior software", "java", "search", "ranking", "platform", "ai engineer", "backend"]
